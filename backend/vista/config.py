@@ -135,6 +135,16 @@ class Config:
         
         return config
     
+    @property
+    def embedding_dimension(self) -> int:
+        """Get the dimension of the embedding model."""
+        if "gemini" in self.embedding_model.lower():
+            return 768
+        elif "minilm" in self.embedding_model.lower():
+            return 384
+        else:
+            return 1536  # Default for OpenAI ada-002
+    
     def validate(self) -> None:
         """Validate configuration for production readiness.
         

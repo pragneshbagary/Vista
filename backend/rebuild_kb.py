@@ -43,12 +43,16 @@ def rebuild_knowledge_base() -> None:
             chunk_size=config.chunk_size,
             overlap=config.chunk_overlap
         )
-        embedding_generator = EmbeddingGenerator(model_name=config.embedding_model)
+        embedding_generator = EmbeddingGenerator(
+            model_name=config.embedding_model,
+            api_key=config.gemini_api_key
+        )
         vector_store = VectorStoreManager(
             api_key=config.pinecone_api_key,
             environment=config.pinecone_environment,
             index_name=config.pinecone_index_name,
-            namespace=config.pinecone_namespace
+            namespace=config.pinecone_namespace,
+            dimension=config.embedding_dimension
         )
         
         # Create collection (or get existing index)

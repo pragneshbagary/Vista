@@ -17,7 +17,7 @@ class VectorStoreManager:
     """
     
     def __init__(self, api_key: Optional[str] = None, environment: Optional[str] = None, 
-                 index_name: str = "vista-vectors", namespace: str = "default"):
+                 index_name: str = "vista-vectors", namespace: str = "default", dimension: int = 384):
         """Initialize Pinecone client with cloud configuration.
         
         Args:
@@ -33,7 +33,9 @@ class VectorStoreManager:
         self.api_key = api_key or os.getenv('PINECONE_API_KEY')
         self.environment = environment or os.getenv('PINECONE_ENVIRONMENT')
         self.index_name = index_name or os.getenv('PINECONE_INDEX_NAME', 'vista-vectors')
+        self.index_name = index_name or os.getenv('PINECONE_INDEX_NAME', 'vista-vectors')
         self.namespace = namespace or os.getenv('PINECONE_NAMESPACE', 'default')
+        self.dimension = dimension
         
         self.client = self._initialize_client()
         self.index = None
@@ -108,7 +110,8 @@ class VectorStoreManager:
                 logger.info(f"Creating new index: {self.index_name}")
                 self.client.create_index(
                     name=self.index_name,
-                    dimension=1536, # TODO: Make this configurable based on embedding model if needed
+                    name=self.index_name,
+                    dimension=self.dimension,
                     metric="cosine",
                     spec=ServerlessSpec(
                         cloud="aws",
@@ -244,7 +247,8 @@ class VectorStoreManager:
             logger.info(f"Recreating index: {self.index_name}")
             self.client.create_index(
                 name=self.index_name,
-                dimension=384,
+                name=self.index_name,
+                dimension=self.dimension,
                 metric="cosine",
                 spec=ServerlessSpec(
                     cloud="aws",

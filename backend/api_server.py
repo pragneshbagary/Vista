@@ -92,7 +92,10 @@ def initialize_vista() -> QueryEngine:
         logger.info(f"✓ Text chunker initialized (chunk_size={config.chunk_size}, overlap={config.chunk_overlap})")
         
         logger.info("Initializing embedding generator...")
-        embedding_generator = EmbeddingGenerator(model_name=config.embedding_model)
+        embedding_generator = EmbeddingGenerator(
+            model_name=config.embedding_model,
+            api_key=config.gemini_api_key
+        )
         logger.info("✓ Embedding generator initialized")
         
         logger.info("Initializing vector store...")
@@ -100,7 +103,8 @@ def initialize_vista() -> QueryEngine:
             api_key=config.pinecone_api_key,
             environment=config.pinecone_environment,
             index_name=config.pinecone_index_name,
-            namespace=config.pinecone_namespace
+            namespace=config.pinecone_namespace,
+            dimension=config.embedding_dimension
         )
         logger.info("✓ Vector store manager initialized")
         
